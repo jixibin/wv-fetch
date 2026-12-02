@@ -1,0 +1,30 @@
+name: fetch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: deps
+        run: pip install cloudscraper requests
+      - name: run
+        run: python fetch.py > log.txt 2>&1 || true
+      - name: show
+        run: cat log.txt || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.email "bot@users.noreply.github.com"
+          git config user.name "bot"
+          git add -A
+          git commit -m "fetch result" || echo "nothing"
+          git push || echo "push failed"
