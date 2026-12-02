@@ -8,20 +8,16 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: deps
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb
-          pip install playwright requests
-          playwright install --with-deps chromium
+        run: pip install requests
       - name: run
-        run: xvfb-run -a python fetch.py > log.txt 2>&1 || true
+        run: python fetch.py > log.txt 2>&1 || true
       - name: show
         if: always()
         run: cat log.txt || true
@@ -30,6 +26,7 @@ jobs:
         run: |
           git config user.email "bot@users.noreply.github.com"
           git config user.name "bot"
+          ls -la
           git add -A
           git commit -m "fetch result" || echo "nothing"
           git push || echo "push failed"
