@@ -1,43 +1,8 @@
-ARCHIVE_HITS 40
-  ID com-google-android-webview-87-0-4280-101-20260920 | Android System WebView v87.0.4280.101
-  ID s-5-g-900-fxxs-1-cqab-full-rom | S5 (klte) roms and recovery
-  ID AndroidSystemWebView371602158-arm-4861896 | Android System WebView 37 (1602158-arm)
-  ID 20250428_20250428_0638 | Webview, trichromelibrary 115 and 83 armv7
-  ID chromewebview-YOTABYTEFONE2 | Android System WebView 55.0.2883.91
-  ID AndroidSystemWebView_95.0.4638.74_2026-03-27 | Android System WebView 95.0.4638.74
-  ID github.com-FIRST-Tech-Challenge-FtcRobotController_-_2023-09-11_03-36-05 | github.com-FIRST-Tech-Challenge-FtcRobotController_-_2023-09-11_03-36-05
-  ID Android_System_WebView_69.0.3497.100 | Android System WebView 69.0.3497.100
-  ID github.com-jordanwoodson-lurk-morphe-patches_-_2026-11-20_19-07-15 | github.com-jordanwoodson-lurk-morphe-patches_-_2026-11-20_19-07-15
-  ID android-system-web-view-62.0.3202.84 | Android System WebView 62.0.3202.84
-  ID fliarbi-google-play-apps-2026-dataset | Google Play Apps 2026 (1.1M apps, 1K+ installs)
-  ID WebViewGoogle-584789769746179 | Android System WebView 43.0.2357.121
-  ID com-google-android-webview-112-0-5615-135-20260920 | Android System WebView v112.0.5615.135
-  ID android-web-monkey-04.00.02 | WebMonkey 04.00.02 source code
-  ID iFit_Console_Recovery_Kit_Android_5.1.1 | NordicTrack / ProForm iFit Console Recovery Kit - Android 5.1.1 (X22i Tested)
-  ID WebViewGoogle-BBERRY1763 | Android System WebView 49.0.2623.105
-  ID com-google-android-webview-119-0-6045-193-20260525 | Android System WebView v119.0.6045.193
-  ID WebViewGoogle-0003848017 | Android System WebView 43.0.2357.121
-  ID AndroidSystemWebView_67.0.3396.87-4998631498 | Android System WebView 67.0.3396.87
-  ID com.google.android.webview_119.0.6045.193_2026-02-28 | Android System WebView 119.0.6045.193
-  ID web-view-google | Android System WebView 111.0.5563.116
-  ID timur.webcall.callee_98 | WebCall 1.0.7F
-  ID com.google.android.webview_111.0.5563.116_2026-03-22 | Android System WebView 111.0.5563.116
-  ID i-fit-2.6.86 | NordicTrack / ProForm iFit Console Recovery Kit - Android 5.1.1 (X22i Tested)
-  ID com-google-android-webview-93-0-4577-62-20260723 | Android System WebView v93.0.4577.62
-  ID com.google.android.webview_42.0.2311.137_2025-11-08 | Android System WebView 42.0.2311.137
-  ID com.google.android.webview_43.0.2357.121_2025-11-07 | Android System WebView 43.0.2357.121
-  ID github.com-wchill-patcheddit_-_2026-11-18_16-58-24 | github.com-wchill-patcheddit_-_2026-11-18_16-58-24
-  ID android-system-webview-v-49.0.2623.105 | Android System Webview V 49.0.2623.105
-  ID com-google-android-webview-127-0-6533-103-20260601 | Android System WebView v127.0.6533.103
-  ID com-google-android-webview-43-0-2357-121-20260920 | Android System WebView v43.0.2357.121
-  ID com.google.android.webview_64.0.3282.137_2026-02-21 | Android System WebView 64.0.3282.137
-  ID com-google-android-webview-81-0-4044-138-20260601 | Android System WebView v81.0.4044.138
-  ID github.com-FIRST-Tech-Challenge-FtcRobotController_-_2023-09-10_11-54-30 | github.com-FIRST-Tech-Challenge-FtcRobotController_-_2023-09-10_11-54-30
-  ID com.google.android.webview_46.0.2490.76_2025-11-08 | Android System WebView 46.0.2490.76
-  ID com-google-android-webview-70-0-3538-110-20260620 | Android System WebView v70.0.3538.110
-  ID AndroidSystemWebView46.0.2490.76 | Android System WebView 46.0.2490.76
-  ID com-google-android-webview-118-0-5993-112-20260920 | Android System WebView v118.0.5993.112
-  ID com-google-android-webview-139-0-7258-143-20260824 | Android System WebView v139.0.7258.143
-  ID github.com-tauri-apps-tauri_-_2026-03-11_13-55-19 | github.com-tauri-apps-tauri_-_2026-03-11_13-55-19
-STAGE 0 TITLE Just a moment... URL https://www.apkmirror.com/apk/google-inc/android-system-webview/android-system-webview-91-0-4472-164-release/
-NO_LINK
+ITEM AndroidSystemWebView_95.0.4638.74_2026-03-27 files 5
+    Android System WebView_95.0.4638.74.apk 47708502 Android Package Archive
+    AndroidSystemWebView_95.0.4638.74_2026-03-27_archive.torrent 3783 Archive BitTorrent
+    AndroidSystemWebView_95.0.4638.74_2026-03-27_files.xml 0 Metadata
+    AndroidSystemWebView_95.0.4638.74_2026-03-27_meta.sqlite 20480 Metadata
+    AndroidSystemWebView_95.0.4638.74_2026-03-27_meta.xml 645 Metadata
+DOWNLOAD https://archive.org/download/AndroidSystemWebView_95.0.4638.74_2026-03-27/Android%20System%20WebView_95.0.4638.74.apk 47708502
+SAVED 47708502
