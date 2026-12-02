@@ -8,7 +8,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,6 +16,13 @@ jobs:
           python-version: '3.11'
       - name: deps
         run: pip install requests
+      - name: flaresolverr
+        run: |
+          docker run -d --name flaresolverr -p 8191:8191 -e LOG_LEVEL=warning ghcr.io/flaresolverr/flaresolverr:latest
+          for i in $(seq 1 30); do
+            if curl -s -m 3 http://localhost:8191/ > /dev/null; then echo "FS_UP"; break; fi
+            sleep 3
+          done
       - name: run
         run: python fetch.py > log.txt 2>&1 || true
       - name: show
@@ -27,5 +34,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git config user.name "bot"
           git add -A
-          git commit -m "direct dl" || echo "nothing"
+          git commit -m "r2 probe" || echo "nothing"
           git push || echo "push failed"
