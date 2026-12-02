@@ -1,14 +1,10 @@
-REL_LEN 1162605
-VARIANTS 11
-VAR android-system-webview-91-0-4472-164-9-android-apk-download | Android System WebView 91.0.4472.164 (arm-v7a) (Android 5.0+) APK Download by Google LLC - APKMirror | Base APK and 3 splits, 37.15 MB
-VAR android-system-webview-91-0-4472-164-android-apk-download | Android System WebView 91.0.4472.164 (arm-v7a) (Android 5.0+) APK Download by Google LLC - APKMirror | 48.90 MB
-VAR android-system-webview-91-0-4472-164-11-android-apk-download | Android System WebView 91.0.4472.164 (x86) (Android 5.0+) APK Download by Google LLC - APKMirror | Base APK and 15 splits, 44.28 MB
-VAR android-system-webview-91-0-4472-164-2-android-apk-download | Android System WebView 91.0.4472.164 (x86) (Android 5.0+) APK Download by Google LLC - APKMirror | 55.61 MB
-VAR android-system-webview-91-0-4472-164-7-android-apk-download | Android System WebView 91.0.4472.164 (arm64-v8a + arm-v7a) (Android 5.0+) APK Download by Google LLC | Base APK and 2 splits, 71.89 MB
-MATCH Android System WebView 91.0.4472.164 (arm64-v8a + arm-v7a) (Android 5.0+) APK Do
-BEST_TITLE Android System WebView 91.0.4472.164 (arm64-v8a + arm-v7a) (Android 5.0+) APK Download by Google LLC
-BEST_SIZE Base APK and 2 splits, 71.89 MB
-BEST_URL https://www.apkmirror.com/apk/google-inc/android-system-webview/android-system-webview-91-0-4472-164-release/android-system-webview-91-0-4472-164-7-android-apk-
-DL 403 text/html; charset=UTF-8 None
-SAVED 6728
-TOO_SMALL
+VAR_LEN 601239 UA Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, l
+TITLE Android System WebView 91.0.4472.164 (arm64-v8a + arm-v7a) (Android 5.0+) APK Download by Google LLC - APKMirr
+DL_URL https://www.apkmirror.com/apk/google-inc/android-system-webview/android-system-webview-91-0-4472-164-release/android-system-webview-91-0-4472-164-7-android-apk-download/download/?k
+TRY chrome120 200 text/html; charset=UTF-8 None
+SAVED 426082
+TRY chrome110 200 text/html; charset=UTF-8 None
+SAVED 426081
+TRY chrome104 200 text/html; charset=UTF-8 None
+SAVED 426081
+DL_FAILED
