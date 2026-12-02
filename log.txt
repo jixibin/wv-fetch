@@ -1,7 +1,5 @@
-R2 60f1078161a3b.apk 403 None
-R2 60f1078161a3b.apk 403 None
-FS_STATUS ok Challenge not detected!
-FS_URL chrome://new-tab-page/
-FS_RESP_LEN 101134
-FS_STATUS_CODE 200
-COOKIES 0
+TITLE Android System WebView 91.0.4472.164 (arm64-v8a + arm-v7a) (Android 5.0+) APK Download by Google LLC - APKMirror
+FOUND_BTN a.downloadButton https://www.apkmirror.com/apk/google-inc/android-system-webview/android-system-webview-91-0-4472-164-release/android-sys
+CLICKED
+FILES []
+NO_BIG_FILE
