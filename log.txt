@@ -1,19 +1,2 @@
-QUERY "91.0.4472.164" -> 1
-    languagetool-latest_1.0.9_win_x86_x86-64 | LanguageTool (Latest) (1.0.9) (Windows) (x86/x86-64)
-QUERY "android system webview" arm64 -> 1
-    github.com-jordanwoodson-lurk-morphe-patches_-_2026-11-20_19-07-15 | github.com-jordanwoodson-lurk-morphe-patches_-_2026-11-20_19-07-15
-QUERY "webview" "arm64-v8a" -> 7
-    github.com-ineednotitle-Proteus-Patches_-_2026-11-20_05-19-14 | github.com-ineednotitle-Proteus-Patches_-_2026-11-20_05-19-14
-    ubisoft-nano-games-orange-jeux-archive | Ubisoft Nano Games from Orange Jeux (offline versions)
-    github.com-jordanwoodson-lurk-morphe-patches_-_2026-11-20_19-07-15 | github.com-jordanwoodson-lurk-morphe-patches_-_2026-11-20_19-07-15
-    github.com-yangchong211-LifeHelper_-_2017-12-25_03-48-37 | github.com-yangchong211-LifeHelper_-_2017-12-25_03-48-37
-    github.com-byehi98-okish-morphe-patches_-_2026-11-29_13-02-58 | github.com-byehi98-okish-morphe-patches_-_2026-11-29_13-02-58
-    github.com-WaggBR-Wagg13Patch_Morphe_-_2026-11-21_00-15-03 | github.com-WaggBR-Wagg13Patch_Morphe_-_2026-11-21_00-15-03
-    github.com-ajstrick81-morphe-androidtv-patches_-_2026-11-19_23-31-46 | github.com-ajstrick81-morphe-androidtv-patches_-_2026-11-19_23-31-46
-QUERY "WebViewGoogle" arm64 -> 0
-
-=== ITEM FILE SIZES ===
-com-google-android-webview-93-0-4577-62-20260723 | WebViewGoogle.apk | 9655340
-com-google-android-webview-87-0-4280-101-20260920 | Android System WebView_87.0.4280.101.apk | 2874255
-com-google-android-webview-81-0-4044-138-20260601 | Android System WebView_81.0.4044.138.apk | 68071268
-com-google-android-webview-112-0-5615-135-20260920 | Android System WebView_112.0.5615.135.apk | 6200329
+DOWNLOAD https://archive.org/download/com-google-android-webview-81-0-4044-138-20260601/Android%20System%20WebView_81.0.4044.138.apk
+SAVED 68071268
