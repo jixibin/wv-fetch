@@ -8,7 +8,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +26,6 @@ jobs:
         run: |
           git config user.email "bot@users.noreply.github.com"
           git config user.name "bot"
-          ls -la
           git add -A
-          git commit -m "fetch result" || echo "nothing"
+          git commit -m "probe result" || echo "nothing"
           git push || echo "push failed"
