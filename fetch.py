@@ -1,41 +1,59 @@
-import requests, re, os, sys, json
+import undetected_chromedriver as uc
+import time, os, glob, shutil
 
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-FS = "http://localhost:8191/v1"
-DL = "https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=2444639&key=808364f0ca2622939b051bca87ca7c6d8d6aefbb"
+VAR = "https://www.apkmirror.com/apk/google-inc/android-system-webview/android-system-webview-91-0-4472-164-release/android-system-webview-91-0-4472-164-7-android-apk-download/"
+DL = "/tmp/dl"
+os.makedirs(DL, exist_ok=True)
 
 def log(*a):
     print(*a, flush=True)
 
-# 1) guess R2
-for cand in ["https://downloadr2.apkmirror.com/wp-content/uploads/2021/07/86/60f1078161a3b.apk",
-             "https://downloadr2.apkmirror.com/wp-content/uploads/2021/07/17/60f1078161a3b.apk"]:
-    try:
-        r = requests.head(cand, timeout=20, headers={"User-Agent": UA}, allow_redirects=True)
-        log("R2", cand.split('/')[-1], r.status_code, r.headers.get("Content-Length"))
-    except Exception as e:
-        log("R2_ERR", repr(e)[:80])
+opts = uc.ChromeOptions()
+opts.add_argument("--no-sandbox")
+opts.add_argument("--disable-dev-shm-usage")
+opts.add_experimental_option("prefs", {
+    "download.default_directory": DL,
+    "download.prompt_for_download": False,
+    "download.directory_upgrade": True,
+    "safebrowsing.enabled": False,
+    "profile.default_content_settings.popups": 0,
+})
 
-# 2) flaresolverr on download.php
-for cmd in ["request.get"]:
+driver = uc.Chrome(options=opts, use_subprocess=True)
+driver.get(VAR)
+time.sleep(10)
+log("TITLE", driver.title[:120])
+
+btn = None
+for sel in ["a.downloadButton", "a.accent_bg.downloadButton", "a[href*='download']"]:
     try:
-        r = requests.post(FS, json={"cmd": cmd, "url": DL, "maxTimeout": 180000}, timeout=240)
-        j = r.json()
-        log("FS_STATUS", j.get("status"), str(j.get("message"))[:150])
-        sol = j.get("solution") or {}
-        log("FS_URL", str(sol.get("url"))[:250])
-        log("FS_RESP_LEN", len(sol.get("response") or ""))
-        log("FS_STATUS_CODE", sol.get("status"))
-        cookies = sol.get("cookies") or []
-        log("COOKIES", len(cookies))
-        final = sol.get("url") or ""
-        if "downloadr2" in final or final.endswith(".apk"):
-            r2 = requests.get(final, timeout=900, stream=True, headers={"User-Agent": UA})
-            log("R2_GET", r2.status_code, r2.headers.get("Content-Type"), r2.headers.get("Content-Length"))
-            with open("bundle.apks", "wb") as fh:
-                for chunk in r2.iter_content(1 << 20):
-                    if chunk:
-                        fh.write(chunk)
-            log("SAVED", os.path.getsize("bundle.apks"))
+        btn = driver.find_element("css selector", sel)
+        log("FOUND_BTN", sel, (btn.get_attribute("href") or "")[:120])
+        break
     except Exception as e:
-        log("FS_ERR", repr(e)[:200])
+        log("NO", sel)
+
+if btn:
+    try:
+        btn.click()
+        log("CLICKED")
+    except Exception as e:
+        log("CLICK_ERR", repr(e)[:120])
+        driver.execute_script("arguments[0].click()", btn)
+        log("JS_CLICKED")
+
+for i in range(90):
+    files = os.listdir(DL)
+    if files and not any(f.endswith(".crdownload") for f in files):
+        break
+    time.sleep(2)
+
+files = os.listdir(DL)
+log("FILES", [(f, os.path.getsize(os.path.join(DL, f))) for f in files])
+big = [f for f in files if os.path.getsize(os.path.join(DL, f)) > 50_000_000]
+if big:
+    shutil.copy(os.path.join(DL, big[0]), "bundle.apks")
+    log("COPIED", os.path.getsize("bundle.apks"))
+else:
+    log("NO_BIG_FILE")
+driver.quit()
