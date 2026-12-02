@@ -8,17 +8,20 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: deps
-        run: pip install cloudscraper requests
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
       - name: run
         run: python fetch.py > log.txt 2>&1 || true
       - name: show
+        if: always()
         run: cat log.txt || true
       - name: commit
         if: always()
