@@ -1,28 +1,17 @@
-import requests, json
+import requests, os, sys
 
 s = requests.Session()
 s.headers["User-Agent"] = "Mozilla/5.0"
 
-for q in ['"91.0.4472.164"', '"android system webview" arm64', '"webview" "arm64-v8a"', '"WebViewGoogle" arm64']:
-    try:
-        r = s.get("https://archive.org/advancedsearch.php",
-                  params={"q": q, "fl[]": ["identifier", "title"], "rows": 30, "output": "json"}, timeout=60)
-        docs = r.json().get("response", {}).get("docs", [])
-        print("QUERY", q, "->", len(docs), flush=True)
-        for d in docs:
-            print("   ", d.get("identifier"), "|", str(d.get("title"))[:90], flush=True)
-    except Exception as e:
-        print("QERR", q, repr(e)[:100], flush=True)
+ident = "com-google-android-webview-81-0-4044-138-20260601"
+name = "Android System WebView_81.0.4044.138.apk"
 
-print("\n=== ITEM FILE SIZES ===", flush=True)
-for ident in ["com-google-android-webview-93-0-4577-62-20260723",
-              "com-google-android-webview-87-0-4280-101-20260920",
-              "com-google-android-webview-81-0-4044-138-20260601",
-              "com-google-android-webview-112-0-5615-135-20260920"]:
-    try:
-        m = s.get("https://archive.org/metadata/" + ident, timeout=60).json()
-        for f in m.get("files", []):
-            if f.get("name", "").lower().endswith(".apk"):
-                print(ident, "|", f["name"], "|", f.get("size"), flush=True)
-    except Exception as e:
-        print("ERR", ident, repr(e)[:100], flush=True)
+url = "https://archive.org/download/" + ident + "/" + requests.utils.quote(name)
+print("DOWNLOAD", url, flush=True)
+r = s.get(url, timeout=900, stream=True)
+r.raise_for_status()
+with open("webview.apk", "wb") as fh:
+    for chunk in r.iter_content(1 << 20):
+        if chunk:
+            fh.write(chunk)
+print("SAVED", os.path.getsize("webview.apk"), flush=True)
