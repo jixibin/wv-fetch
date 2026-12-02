@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: deps
-        run: pip install requests
+        run: pip install requests curl_cffi
       - name: flaresolverr
         run: |
           docker run -d --name flaresolverr -p 8191:8191 -e LOG_LEVEL=warning ghcr.io/flaresolverr/flaresolverr:latest
@@ -34,5 +34,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git config user.name "bot"
           git add -A
-          git commit -m "download arm64 webview" || echo "nothing"
+          git commit -m "download bundle" || echo "nothing"
           git push || echo "push failed"
