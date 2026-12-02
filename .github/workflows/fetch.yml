@@ -16,10 +16,12 @@ jobs:
           python-version: '3.11'
       - name: deps
         run: |
-          pip install playwright
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb
+          pip install playwright requests
           playwright install --with-deps chromium
       - name: run
-        run: python fetch.py > log.txt 2>&1 || true
+        run: xvfb-run -a python fetch.py > log.txt 2>&1 || true
       - name: show
         if: always()
         run: cat log.txt || true
